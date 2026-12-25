@@ -28,11 +28,11 @@ const app = express();
 
 app.set("trust proxy", 1);
 
+
 const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(",").map(o => o.trim())
   : ["http://localhost:3000"];
 
-// Add CLIENT_URL if it's set in .env
 if (process.env.CLIENT_URL) {
   allowedOrigins.push(process.env.CLIENT_URL.trim());
 }
@@ -42,20 +42,25 @@ app.use(
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
 
-      const isAllowed = allowedOrigins.includes(origin) ||
-                       origin === "http://localhost:3000";
+      const isAllowed = allowedOrigins.includes(origin);
 
       if (isAllowed) {
-        callback(null, true);
-      } else {
-        logger.warn(`CORS blocked for origin: ${origin}`);
-        callback(null, false);
+        return callback(null, true);
       }
+
+      logger.warn(`CORS blocked for origin: ${origin}`);
+      return callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With", "Accept", "Origin"],
-    exposedHeaders: ["Set-Cookie"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "X-Requested-With",
+      "Accept",
+      "Origin"
+    ],
+    exposedHeaders: ["Set-Cookie"]
   })
 );
 

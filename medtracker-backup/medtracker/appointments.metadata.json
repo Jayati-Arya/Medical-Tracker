@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"user":{"$numberInt":"1"},"appointmentDateTime":{"$numberInt":"1"}},"name":"user_1_appointmentDateTime_1","background":true}],"uuid":"c90daf57fbd848e3aa5b1f3979414206","collectionName":"appointments","type":"collection"}
